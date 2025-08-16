@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB CRUD Operations Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        .operation-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        pre {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .output {
+            margin-top: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .info {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>MongoDB CRUD Operations Demo</h1>
+    
+    <div class="info">
+        <p><strong>Note:</strong> This UI is for demonstration purposes. It requires a Node.js server with MongoDB connection to be running.</p>
+    </div>
+    
+    <!-- Connection Status -->
+    <div class="operation-section">
+        <h2>Connection Status</h2>
+        <button id="checkConnection">Check Connection</button>
+        <div class="output" id="connectionOutput"></div>
+    </div>
+    
+    <!-- Create Operations -->
+    <div class="operation-section">
+        <h2>1. Create Operations</h2>
+        
+        <h3>Initialize Collection with Sample Data</h3>
+        <button id="initializeCollection">Initialize Collection</button>
+        <div class="output" id="initializeOutput"></div>
+        
+        <h3>Add New User</h3>
+        <div class="form-group">
+            <label for="createName">Name:</label>
+            <input type="text" id="createName" placeholder="Enter name">
+        </div>
+        <div class="form-group">
+            <label for="createEmail">Email:</label>
+            <input type="text" id="createEmail" placeholder="Enter email">
+        </div>
+        <div class="form-group">
+            <label for="createAge">Age:</label>
+            <input type="number" id="createAge" placeholder="Enter age">
+        </div>
+        <div class="form-group">
+            <label for="createRole">Role:</label>
+            <input type="text" id="createRole" placeholder="Enter role">
+        </div>
+        <button id="addUser">Add User</button>
+        <div class="output" id="addUserOutput"></div>
+    </div>
+    
+    <!-- Read Operations -->
+    <div class="operation-section">
+        <h2>2. Read Operations</h2>
+        
+        <h3>Fetch All Users</h3>
+        <button id="fetchAllUsers">Fetch All</button>
+        <div class="output" id="allUsersOutput"></div>
+        
+        <h3>Query with Filters</h3>
+        <div class="form-group">
+            <label for="ageFilter">Minimum Age:</label>
+            <input type="number" id="ageFilter" placeholder="Enter minimum age">
+        </div>
+        <button id="filterByAge">Filter by Age</button>
+        <div class="output" id="filterOutput"></div>
+        
+        <div class="form-group">
+            <label for="roleFilter">Role:</label>
+            <input type="text" id="roleFilter" placeholder="Enter role to filter">
+        </div>
+        <button id="filterByRole">Filter by Role</button>
+        <div class="output" id="roleFilterOutput"></div>
+        
+        <h3>Names and Emails Only (Projection)</h3>
+        <button id="fetchNamesEmails">Fetch Names & Emails</button>
+        <div class="output" id="namesEmailsOutput"></div>
+        
+        <h3>Sorting and Pagination</h3>
+        <button id="sortByAge">Sort by Age (Descending)</button>
+        <div class="output" id="sortOutput"></div>
+        
+        <div class="form-group">
+            <label for="pageSize">Page Size:</label>
+            <input type="number" id="pageSize" value="2">
+        </div>
+        <div class="form-group">
+            <label for="pageNumber">Page Number:</label>
+            <input type="number" id="pageNumber" value="1">
+        </div>
+        <button id="paginate">Get Page</button>
+        <div class="output" id="paginationOutput"></div>
+    </div>
+    
+    <!-- Update Operations -->
+    <div class="operation-section">
+        <h2>3. Update Operations</h2>
+        
+        <h3>Update Single User</h3>
+        <div class="form-group">
+            <label for="updateName">User Name:</label>
+            <input type="text" id="updateName" placeholder="Enter user name to update">
+        </div>
+        <div class="form-group">
+            <label for="updateRole">New Role:</label>
+            <input type="text" id="updateRole" placeholder="Enter new role">
+        </div>
+        <button id="updateUser">Update User</button>
+        <div class="output" id="updateOutput"></div>
+        
+        <h3>Update All Users</h3>
+        <div class="form-group">
+            <label for="ageIncrement">Age Increment:</label>
+            <input type="number" id="ageIncrement" value="1">
+        </div>
+        <button id="updateAllAges">Update All Ages</button>
+        <div class="output" id="updateAllOutput"></div>
+    </div>
+    
+    <!-- Delete Operations -->
+    <div class="operation-section">
+        <h2>4. Delete Operations</h2>
+        
+        <h3>Delete Single User</h3>
+        <div class="form-group">
+            <label for="deleteName">User Name:</label>
+            <input type="text" id="deleteName" placeholder="Enter user name to delete">
+        </div>
+        <button id="deleteUser">Delete User</button>
+        <div class="output" id="deleteOutput"></div>
+        
+        <h3>Delete Multiple Users</h3>
+        <div class="form-group">
+            <label for="deleteAge">Delete users older than:</label>
+            <input type="number" id="deleteAge" placeholder="Enter age threshold">
+        </div>
+        <button id="deleteOlderUsers">Delete Older Users</button>
+        <div class="output" id="deleteMultipleOutput"></div>
+        
+        <h3>Drop Collection</h3>
+        <button id="dropCollection">Drop Collection</button>
+        <div class="output" id="dropOutput"></div>
+    </div>
+
+    <script>
+        // This is a simulation - in a real app, you would make API calls to your Node.js server
+        // which would then interact with MongoDB
+
+        // Helper function to display output
+        function displayOutput(elementId, data) {
+            const outputElement = document.getElementById(elementId);
+            if (typeof data === 'object') {
+                outputElement.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } else {
+                outputElement.innerHTML = `<pre>${data}</pre>`;
+            }
+        }
+
+        // Sample data for simulation
+        let usersCollection = [
+            { _id: "1", name: "John Doe", email: "john@example.com", age: 30, role: "admin" },
+            { _id: "2", name: "Jane Smith", email: "jane@example.com", age: 28, role: "user" },
+            { _id: "3", name: "Bob Johnson", email: "bob@example.com", age: 35, role: "user" },
+            { _id: "4", name: "Alice Brown", email: "alice@example.com", age: 42, role: "admin" },
+            { _id: "5", name: "Charlie Wilson", email: "charlie@example.com", age: 55, role: "user" }
+        ];
+
+        // Check connection
+        document.getElementById('checkConnection').addEventListener('click', function() {
+            displayOutput('connectionOutput', "Successfully connected to MongoDB server (simulated)");
+        });
+
+        // Initialize collection
+        document.getElementById('initializeCollection').addEventListener('click', function() {
+            usersCollection = [
+                { _id: "1", name: "John Doe", email: "john@example.com", age: 30, role: "admin" },
+                { _id: "2", name: "Jane Smith", email: "jane@example.com", age: 28, role: "user" },
+                { _id: "3", name: "Bob Johnson", email: "bob@example.com", age: 35, role: "user" },
+                { _id: "4", name: "Alice Brown", email: "alice@example.com", age: 42, role: "admin" },
+                { _id: "5", name: "Charlie Wilson", email: "charlie@example.com", age: 55, role: "user" }
+            ];
+            displayOutput('initializeOutput', { 
+                message: "Collection initialized with sample data", 
+                count: usersCollection.length,
+                users: usersCollection
+            });
+        });
+
+        // Add user
+        document.getElementById('addUser').addEventListener('click', function() {
+            const name = document.getElementById('createName').value;
+            const email = document.getElementById('createEmail').value;
+            const age = parseInt(document.getElementById('createAge').value);
+            const role = document.getElementById('createRole').value;
+            
+            if (!name || !email || !age || !role) {
+                displayOutput('addUserOutput', "Please fill all fields");
+                return;
+            }
+            
+            const newUser = { 
+                _id: (usersCollection.length + 1).toString(), 
+                name, 
+                email, 
+                age, 
+                role 
+            };
+            
+            usersCollection.push(newUser);
+            
+            displayOutput('addUserOutput', { 
+                message: "User added successfully", 
+                insertedId: newUser._id,
+                user: newUser
+            });
+        });
+
+        // Fetch all users
+        document.getElementById('fetchAllUsers').addEventListener('click', function() {
+            displayOutput('allUsersOutput', { 
+                count: usersCollection.length,
+                users: usersCollection
+            });
+        });
+
+        // Filter by age
+        document.getElementById('filterByAge').addEventListener('click', function() {
+            const minAge = parseInt(document.getElementById('ageFilter').value);
+            if (!minAge) {
+                displayOutput('filterOutput', "Please enter a minimum age");
+                return;
+            }
+            
+            const filteredUsers = usersCollection.filter(user => user.age > minAge);
+            
+            displayOutput('filterOutput', { 
+                count: filteredUsers.length,
+                users: filteredUsers
+            });
+        });
+
+        // Filter by role
+        document.getElementById('filterByRole').addEventListener('click', function() {
+            const role = document.getElementById('roleFilter').value;
+            if (!role) {
+                displayOutput('roleFilterOutput', "Please enter a role");
+                return;
+            }
+            
+            const filteredUsers = usersCollection.filter(user => user.role === role);
+            
+            displayOutput('roleFilterOutput', { 
+                count: filteredUsers.length,
+                users: filteredUsers
+            });
+        });
+
+        // Fetch names and emails only
+        document.getElementById('fetchNamesEmails').addEventListener('click', function() {
+            const projection = usersCollection.map(user => ({
+                name: user.name,
+                email: user.email
+            }));
+            
+            displayOutput('namesEmailsOutput', projection);
+        });
+
+        // Sort by age
+        document.getElementById('sortByAge').addEventListener('click', function() {
+            const sortedUsers = [...usersCollection].sort((a, b) => b.age - a.age);
+            
+            displayOutput('sortOutput', sortedUsers);
+        });
+
+        // Pagination
+        document.getElementById('paginate').addEventListener('click', function() {
+            const pageSize = parseInt(document.getElementById('pageSize').value);
+            const pageNumber = parseInt(document.getElementById('pageNumber').value);
+            
+            if (!pageSize || !pageNumber) {
+                displayOutput('paginationOutput', "Please enter valid page size and number");
+                return;
+            }
+            
+            const skip = (pageNumber - 1) * pageSize;
+            const paginatedUsers = usersCollection.slice(skip, skip + pageSize);
+            
+            displayOutput('paginationOutput', { 
+                page: pageNumber,
+                size: pageSize,
+                totalPages: Math.ceil(usersCollection.length / pageSize),
+                users: paginatedUsers
+            });
+        });
+
+        // Update user
+        document.getElementById('updateUser').addEventListener('click', function() {
+            const name = document.getElementById('updateName').value;
+            const newRole = document.getElementById('updateRole').value;
+            
+            if (!name || !newRole) {
+                displayOutput('updateOutput', "Please enter user name and new role");
+                return;
+            }
+            
+            const userIndex = usersCollection.findIndex(user => user.name === name);
+            
+            if (userIndex === -1) {
+                displayOutput('updateOutput', `User with name ${name} not found`);
+                return;
+            }
+            
+            usersCollection[userIndex].role = newRole;
+            
+            displayOutput('updateOutput', { 
+                message: "User updated successfully",
+                user: usersCollection[userIndex]
+            });
+        });
+
+        // Update all ages
+        document.getElementById('updateAllAges').addEventListener('click', function() {
+            const increment = parseInt(document.getElementById('ageIncrement').value);
+            
+            if (!increment) {
+                displayOutput('updateAllOutput', "Please enter an age increment value");
+                return;
+            }
+            
+            usersCollection = usersCollection.map(user => ({
+                ...user,
+                age: user.age + increment
+            }));
+            
+            displayOutput('updateAllOutput', { 
+                message: `Incremented all ages by ${increment}`,
+                users: usersCollection
+            });
+        });
+
+        // Delete user
+        document.getElementById('deleteUser').addEventListener('click', function() {
+            const name = document.getElementById('deleteName').value;
+            
+            if (!name) {
+                displayOutput('deleteOutput', "Please enter user name to delete");
+                return;
+            }
+            
+            const initialLength = usersCollection.length;
+            usersCollection = usersCollection.filter(user => user.name !== name);
+            
+            const deletedCount = initialLength - usersCollection.length;
+            
+            displayOutput('deleteOutput', { 
+                message: `Deleted ${deletedCount} user(s)`,
+                remainingCount: usersCollection.length,
+                remainingUsers: usersCollection
+            });
+        });
+
+        // Delete older users
+        document.getElementById('deleteOlderUsers').addEventListener('click', function() {
+            const ageThreshold = parseInt(document.getElementById('deleteAge').value);
+            
+            if (!ageThreshold) {
+                displayOutput('deleteMultipleOutput', "Please enter an age threshold");
+                return;
+            }
+            
+            const initialLength = usersCollection.length;
+            usersCollection = usersCollection.filter(user => user.age <= ageThreshold);
+            
+            const deletedCount = initialLength - usersCollection.length;
+            
+            displayOutput('deleteMultipleOutput', { 
+                message: `Deleted ${deletedCount} user(s) older than ${ageThreshold}`,
+                remainingCount: usersCollection.length,
+                remainingUsers: usersCollection
+            });
+        });
+
+        // Drop collection
+        document.getElementById('dropCollection').addEventListener('click', function() {
+            usersCollection = [];
+            
+            displayOutput('dropOutput', { 
+                message: "Collection dropped successfully",
+                remainingCount: usersCollection.length
+            });
+        });
+    </script>
+</body>
+</html>
